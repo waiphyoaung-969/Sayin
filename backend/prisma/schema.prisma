@@ -1,0 +1,60 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  name      String
+  password  String   @default("")
+  qrImage   String?
+  role      String   @default("user")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  paidTransactions Transaction[] @relation("Payer")
+  shares           TransactionShare[]
+  rentPrepayments  RentPrepayment[]
+
+  @@map("users")
+}
+
+model Transaction {
+  id          String   @id @default(uuid())
+  payerId     String   @map("payer_id")
+  amount      Float    @default(0)
+  description String   @default("")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  payer  User               @relation("Payer", fields: [payerId], references: [id], onDelete: Cascade)
+  shares TransactionShare[]
+
+  @@map("transactions")
+}
+
+model TransactionShare {
+  id            String @id @default(uuid())
+  transactionId String @map("transaction_id")
+  debtorId      String @map("debtor_id")
+  amount        Float
+
+  transaction Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  debtor      User        @relation(fields: [debtorId], references: [id], onDelete: Cascade)
+
+  @@map("transaction_shares")
+}
+
+model RentPrepayment {
+  id         String   @id @default(uuid())
+  payerId    String   @map("payer_id")
+  months     Int
+  startMonth String   @map("start_month")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  payer User @relation(fields: [payerId], references: [id], onDelete: Cascade)
+
+  @@map("rent_prepayments")
+}

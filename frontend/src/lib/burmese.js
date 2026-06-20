@@ -1,0 +1,10 @@
+const BURMESE = {
+  'Wai Phyo Aung': '\u101d\u1031\u1016\u103c\u102d\u102f\u1038\u1021\u1031\u102c\u1004\u103a',
+  'Nyi Lynn Htwe': '\u100a\u102e\u101c\u1004\u103a\u1038\u1011\u103d\u1031\u1038',
+  'Arkar Min Thant Kyaw': '\u1021\u102c\u1000\u102c\u1019\u1004\u103a\u1038\u101e\u1014\u1037\u103a\u1039\u1000\u103b\u1031\u102c\u103a',
+  'Htet Oo Wai Yan': '\u1011\u1000\u103a\u1026\u1038\u101d\u1031\u101a\u1036',
+};
+
+export function toBurmese(name) {
+  return BURMESE[name] || name;
+}
