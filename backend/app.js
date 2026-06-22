@@ -15,10 +15,10 @@ app.get('/', (_req, res) => {
   res.json({ name: 'Smart Home Ledger API', status: 'running' });
 });
 
-app.use('/api/auth', authRouter);
-app.use('/api/users', usersRouter);
-app.use('/api/transactions', transactionsRouter);
-app.use('/api/debts', debtsRouter);
-app.use('/api/rent', rentRouter);
+app.use('/auth', authRouter);
+app.use('/users', usersRouter);
+app.use('/transactions', transactionsRouter);
+app.use('/debts', debtsRouter);
+app.use('/rent', rentRouter);
 
 export default app;

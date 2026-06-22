@@ -11,6 +11,13 @@ const userAvatars = {
   'Htet Oo Wai Yan': 3,
 };
 
+const categoryInfo = {
+  electricity: { label: 'Electricity', icon: '⚡', color: 'bg-amber-50 text-amber-700 border-amber-200' },
+  water: { label: 'Water', icon: '💧', color: 'bg-blue-50 text-blue-700 border-blue-200' },
+  oil: { label: 'Oil', icon: '🛢️', color: 'bg-gray-50 text-gray-700 border-gray-200' },
+  other: { label: 'Other', icon: '📌', color: 'bg-purple-50 text-purple-700 border-purple-200' },
+};
+
 export default function ExpenseList() {
   const { user } = useUser();
   const [transactions, setTransactions] = useState([]);
@@ -97,7 +104,14 @@ export default function ExpenseList() {
                       {txn.payer_name.split(' ').map(w => w[0]).join('').slice(0, 2)}
                     </div>
                     <div className="min-w-0 flex-1">
-                      <p className="font-bold text-gray-800 text-sm truncate">{txn.description}</p>
+                      <div className="flex items-center gap-1.5">
+                        <p className="font-bold text-gray-800 text-sm truncate">{txn.description}</p>
+                        {txn.category && categoryInfo[txn.category] && (
+                          <span className={`flex-shrink-0 px-1.5 py-0.5 rounded-md text-[10px] font-semibold border ${categoryInfo[txn.category].color}`}>
+                            {categoryInfo[txn.category].icon}
+                          </span>
+                        )}
+                      </div>
                       <p className="text-xs text-gray-400 mt-0.5">{formatTime(txn.created_at)}</p>
                     </div>
                   </div>

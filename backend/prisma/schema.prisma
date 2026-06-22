@@ -27,6 +27,7 @@ model Transaction {
   payerId     String   @map("payer_id")
   amount      Float    @default(0)
   description String   @default("")
+  category    String   @default("electricity")
   createdAt   DateTime @default(now()) @map("created_at")
 
   payer  User               @relation("Payer", fields: [payerId], references: [id], onDelete: Cascade)
